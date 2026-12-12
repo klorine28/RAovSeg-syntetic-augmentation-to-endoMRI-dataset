@@ -1,0 +1,32 @@
+# permutation_test.py run 2026-12-11T21:58:13Z (python 3.10.12)
+$ python permutation_test.py dice_per_subject.csv --baseline real_only
+Exact whole-run permutation test vs real_only (two-sided)
+config               runs    Delta       p  splits
+concat_pg               3   +0.013   0.786      56
+concat_pg_pre           3   -0.136   0.054      56
+spade_pg                3   +0.037   0.375      56
+spade_pg_pre8           8   -0.011   0.754    1287
+xdom_lam0.01            3   -0.001   1.000      56
+xdom_lam0.05            3   -0.016   0.804      56
+xdom_lam0.50            3   -0.031   0.714      56
+
+Subject-vs-seed variation
+config               runs  seed SD   subject SD within seed: mean [min, max]
+concat_pg               3    0.025   0.271 [0.241, 0.299]
+concat_pg_pre           3    0.056   0.112 [0.006, 0.209]
+real_only               5    0.068   0.243 [0.166, 0.296]
+spade_pg                3    0.012   0.266 [0.254, 0.282]
+spade_pg_pre8           8    0.054   0.253 [0.187, 0.291]
+xdom_lam0.01            3    0.065   0.262 [0.218, 0.284]
+xdom_lam0.05            3    0.086   0.276 [0.228, 0.324]
+xdom_lam0.50            3    0.147   0.195 [0.000, 0.296]
+
+$ python permutation_test.py dice_per_subject_g1.csv --baseline real_only_g1
+Exact whole-run permutation test vs real_only_g1 (two-sided)
+config               runs    Delta       p  splits
+spade_pg_g1             5   -0.009   0.825     252
+
+Subject-vs-seed variation
+config               runs  seed SD   subject SD within seed: mean [min, max]
+real_only_g1            5    0.070   0.239 [0.186, 0.301]
+spade_pg_g1             5    0.067   0.221 [0.093, 0.275]

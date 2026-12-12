@@ -222,6 +222,10 @@ def main():
                         help="Target organ label channel: ov | ut | em | cy. "
                              "Uses <target>_label.npy in each subject dir and "
                              "saves the checkpoint as attuseg_best_<target>.pth.")
+    parser.add_argument("--split-file", type=Path, default=None,
+                        help="JSON with a fixed patient-level train/val split (G1 rerun). "
+                             "If given, the split no longer depends on --seed; --seed still "
+                             "sets init, augmentation and shuffling. See split_file.py.")
     args = parser.parse_args()
     ckpt_name = f"attuseg_best_{args.target}.pth"
 
@@ -237,7 +241,12 @@ def main():
         torch.cuda.manual_seed_all(args.seed)
 
     # Subject-level split (paper: "subject-level independence across subsets")
-    train_subjects, val_subjects = split_subjects(args.data_dir, TRAIN_RATIO, seed=args.seed)
+    if args.split_file is not None:
+        from split_file import subjects_from_split_file
+        train_subjects, val_subjects = subjects_from_split_file(
+            args.split_file, args.data_dir, network="attuseg")
+    else:
+        train_subjects, val_subjects = split_subjects(args.data_dir, TRAIN_RATIO, seed=args.seed)
     print(f"Train subjects ({len(train_subjects)}): {train_subjects}")
     print(f"Val subjects ({len(val_subjects)}): {val_subjects}")
 
