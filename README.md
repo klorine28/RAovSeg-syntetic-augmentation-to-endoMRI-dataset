@@ -1,8 +1,20 @@
-# Synthetic DDPM augmentation for ovary segmentation on UT-EndoMRI
+# Can fake MRI scans help AI find ovaries?
+
+**Synthetic DDPM augmentation for ovary segmentation on UT-EndoMRI**
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mri-dark.png">
+  <img src="assets/mri-light.png" width="100%" alt="Two bars. What I got: a gain of 0.04. The smallest gain my test can reliably see: about 0.14.">
+</picture>
+</p>
 
 Code, metrics and figures for my MSc Data Science dissertation, *Synthetic Pelvic MRI Data
-Augmentation for Downstream Segmentation Tasks* (University of Sheffield, August 2026):
-**does label-conditioned diffusion-model (DDPM) synthetic data improve ovary segmentation on
+Augmentation for Downstream Segmentation Tasks* (University of Sheffield, August 2026). It was marked
+88% and was joint winner of the TPXimpact Data and Insights Prize. A paper from it is under review at
+MIDL 2027.
+
+**Does label-conditioned diffusion-model (DDPM) synthetic data improve ovary segmentation on
 pelvic MRI when only ~30 real training subjects are available?**
 
 Short answer: **not detectably.** No generator configuration in this study moved the downstream
@@ -61,7 +73,7 @@ The full argument, statistics and limitations are in the dissertation; working d
 ## ⚠️ Read before reusing numbers from this repo
 
 Partway through the project I found that the PatchGAN's adversarial gradient was being severed
-during training (a missing `.detach()` boundary meant `∇(λ·L_adv) = 0` on every step). Every
+during training (one misplaced `.detach()` meant `∇(λ·L_adv) = 0` on every step). Every
 PatchGAN and cross-domain generator was retrained after the fix. Consequences:
 
 - Files and configs with a **`_fixed`** suffix are the corrected runs. The unsuffixed equivalents
