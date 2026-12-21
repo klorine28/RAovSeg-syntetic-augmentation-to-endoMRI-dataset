@@ -591,8 +591,8 @@ needs revision:
 | `lam05_pathC_dsc_summary.json`   | No measurement at all | All three seeds `status: not_started` |
 | `lam50_pathC_dsc_summary.json`   | No measurement at all | All three seeds `status: not_started` |
 | `exp2_pathC_dsc_summary.json`    | Correct measurement, but no meaningful comparison partners | The other two collapse into it |
-| Commit `50b9c56` ("Phase 2 pathC results + repo organisation") | Numerically correct but the λ interpretation is wrong | Same three numbers reported as different |
-| Commit `ec158b6` ("Phase 2 pathC (lam05, lam50) scripts and metrics") | Scripts fine, metrics collapse | Same |
+| Commit `084de8a` ("Phase 2 pathC results + repo organisation") | Numerically correct but the λ interpretation is wrong | Same three numbers reported as different |
+| Commit `07bb25c` ("Phase 2 pathC (lam05, lam50) scripts and metrics") | Scripts fine, metrics collapse | Same |
 | Any table/figure caption mentioning "1c PatchGAN texture improvement" | Interpretation void | PatchGAN never fed gradient to G |
 
 Anything reporting "λ = 0.05 vs λ = 0.5 vs baseline λ = 0.01" as three
