@@ -229,6 +229,9 @@ UT-EndoMRI and RAovSeg: Liang et al. (2025), *Scientific Data*,
 Liang et al. for releasing UT-EndoMRI and the RAovSeg code; the University of Sheffield for
 Stanage HPC access; and the MONAI Generative Models project.
 
+This repository used to include two dissertations by other students, along with the module's marking
+guidance. I used them as guidelines for formatting and style. They have been removed.
+
 ## Licence
 
 No licence has been chosen yet, so all rights are reserved by default. The UT-EndoMRI data and the
